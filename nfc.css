@@ -1,0 +1,192 @@
+/* FUENTES */
+@font-face {
+    font-family: "Bricolage Grotesque SemiBold";
+    src: url("fonts/BricolageGrotesque_24pt-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Bebas Neue";
+    src: url("fonts/BebasNeue-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* GENERAL */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f3e4d8; 
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* HEADER Y BARRA ARENA */
+.main-header {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.top-bar-nfc {
+    background-color: #b09a70;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 20px;
+    border-bottom: 4px solid #d81b60; 
+    display: flex;
+    justify-content: center;
+}
+
+.header-logo { height: 45px; }
+
+.banner-slider {
+  position: relative;
+  margin-top: 1rem;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  margin-left: 10px; /* Un poco de margen a los costados para que luzca el border-radius */
+  margin-right: 10px;
+}
+
+.banner-slide {
+  width: 100%;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.banner-slide img, 
+.banner-slide source {
+  width: 100%;
+  display: block;
+}
+
+.banner-slide.active {
+  display: block;
+  opacity: 1;
+}
+
+.banner-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.4rem;
+}
+
+.banner-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+
+.banner-dot.active {
+  background: #e35599; /* Reemplazo de var(--pixela-pink) */
+}
+/* SECCIÓN DE CONTACTO */
+.main-footer-section {
+    padding: 1rem 2rem 4rem 2rem; /* Espacio reducido arriba */
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    font-family: "Bricolage Grotesque SemiBold", sans-serif;
+}
+
+.intro-text {
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 3rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* BOTONES */
+.contact-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: transparent;
+    min-width: 200px;
+    justify-content: center;
+    font-family: "Bricolage Grotesque SemiBold", sans-serif;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* COLORES ESPECÍFICOS */
+.social-btn.whatsapp {
+    border-color: #25D366;
+    color: #25D366;
+}
+.social-btn.whatsapp:hover {
+    background: #25D366;
+    color: white;
+}
+
+.social-btn.instagram {
+    color: #e35599;
+    border-color: #e35599;
+}
+.social-btn.instagram:hover {
+    background: #e35599;
+    color: white;
+}
+
+.social-btn.facebook {
+    color: #72c7d3;
+    border-color:#72c7d3;
+}
+.social-btn.facebook:hover {
+    background: #72c7d3;
+    color: white;
+}
+
+/* BOTÓN CATÁLOGO - BEBAS NEUE */
+.btn-catalogo {
+    background-color: transparent;
+    color: #e35599;
+    border: 2px solid #e35599;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+.btn-catalogo:hover {
+    background: #e35599;
+    color: white;
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+    color: #888;
+}
+

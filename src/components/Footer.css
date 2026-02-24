@@ -1,0 +1,24 @@
+/* Contenedor principal del Footer */
+.main-footer-section {
+  padding: 4rem 2rem;
+  background-color: #fcfcfc; /* Un gris muy suave para diferenciar */
+  text-align: center;
+}
+
+/* Espacio entre los botones y el texto de abajo */
+.contact-buttons {
+  margin-bottom: 3rem; /* Esto empuja el texto de copyright hacia abajo */
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Estilo para el texto de Copyright */
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #eee; /* Una línea sutil para separar */
+  color: #888;
+  font-size: 0.9rem;
+}
