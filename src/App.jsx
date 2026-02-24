@@ -47,15 +47,27 @@ function BannerSlider() {
 
   const [current, setCurrent] = useState(0);
 
+  // Función para cambiar de slide manualmente
+  const nextSlide = () => {
+    setCurrent((prev) => (prev + 1) % banners.length);
+  };
+
+  const prevSlide = () => {
+    setCurrent((prev) => (prev - 1 + banners.length) % banners.length);
+  };
+
+  // Efecto para el movimiento automático
   useEffect(() => {
-    const id = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % banners.length);
-    }, 5000);
-    return () => clearInterval(id);
-  }, [banners.length]);
+    const id = setInterval(nextSlide, 5000); // Se mueve cada 5 segundos
+    return () => clearInterval(id); // Limpia el intervalo si el usuario cambia de slide o cierra
+  }, [current]); // Al poner [current] aquí, el timer se reinicia cada vez que cambias de foto
 
   return (
     <section className="banner-slider">
+      {/* FLECHAS DE NAVEGACIÓN */}
+      <button className="banner-nav prev" onClick={prevSlide}>&#10094;</button>
+      <button className="banner-nav next" onClick={nextSlide}>&#10095;</button>
+
       {banners.map((b, i) => (
         <picture
           key={i}
@@ -77,14 +89,13 @@ function BannerSlider() {
           <button
             key={i}
             className={`banner-dot ${i === current ? "active" : ""}`}
-            onClick={() => setCurrent(i)}
+            onClick={() => setCurrent(i)} // Ahora los puntitos también funcionan al tacto
           />
         ))}
       </div>
     </section>
   );
 }
-
 /* =============== */
 /* VIDEO SLIDER    */
 /* =============== */

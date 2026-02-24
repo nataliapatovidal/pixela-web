@@ -89,6 +89,30 @@ body {
 .banner-dot.active {
   background: #e35599; /* Reemplazo de var(--pixela-pink) */
 }
+
+/* Flechas de navegación */
+.banner-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.2); /* Sombra suave */
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.banner-nav:hover { background: rgba(0, 0, 0, 0.5); }
+.banner-nav.prev { left: 10px; }
+.banner-nav.next { right: 10px; }
 /* SECCIÓN DE CONTACTO */
 .main-footer-section {
     padding: 1rem 2rem 4rem 2rem; /* Espacio reducido arriba */

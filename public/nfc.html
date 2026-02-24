@@ -18,48 +18,42 @@
     <section class="banner-slider">
         <picture class="banner-slide active">
             <source media="(max-width: 768px)" srcset="assets/CELULAR1-01.jpg">
-            <img src="assets/CELULAR1-01.jpg" alt="Banner 1">
+            <img src="assets/banner1.jpg" alt="Banner 1">
         </picture>
         <picture class="banner-slide">
             <source media="(max-width: 768px)" srcset="assets/CELULAR2-01.jpg">
-            <img src="assets/CELULAR2-01.jpg" alt="Banner 2">
+            <img src="assets/banner2.jpg" alt="Banner 2">
         </picture>
         <picture class="banner-slide">
             <source media="(max-width: 768px)" srcset="assets/CELULAR3-01.jpg">
-            <img src="assets/CELULAR3-01.jpg" alt="Banner 3">
+            <img src="assets/banner3.jpg" alt="Banner 3">
         </picture>
 
+        <button class="banner-nav prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="banner-nav next" onclick="changeSlide(1)">&#10095;</button>
+
         <div class="banner-dots">
-            <button class="banner-dot active"></button>
-            <button class="banner-dot"></button>
-            <button class="banner-dot"></button>
+            <button class="banner-dot active" onclick="currentSlide(0)"></button>
+            <button class="banner-dot" onclick="currentSlide(1)"></button>
+            <button class="banner-dot" onclick="currentSlide(2)"></button>
         </div>
     </section>
 
     <footer class="main-footer-section">
         <h2>Contacto</h2>
-        <p class="intro-text">
-            Si tenés una idea en mente o querés presupuesto, contactame por cualquiera de estas redes.
-        </p>
+        <p class="intro-text">Si tenés una idea en mente o querés presupuesto, contactame por cualquiera de estas redes.</p>
         
         <div class="contact-buttons">
-            <a href="https://wa.me/5493855161889?text=Hola%20Pixela%203D!%20Quiero%20hacer%20una%20consulta." 
-                class="social-btn whatsapp" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/5493855161889?text=Hola%20Pixela%203D!%20Quiero%20hacer%20una%20consulta." class="social-btn whatsapp" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-whatsapp"></i> WhatsApp
             </a>
-            
-            <a href="https://www.instagram.com/pixela.3d/" 
-                class="social-btn instagram" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.instagram.com/pixela.3d/" class="social-btn instagram" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-instagram"></i> Instagram
             </a>
-            
-            <a href="https://www.facebook.com/profile.php?id=61579660612624" 
-                class="social-btn facebook" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.facebook.com/profile.php?id=61579660612624" class="social-btn facebook" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-facebook-f"></i> Facebook
             </a>
-
-            <a href="https://wa.me/c/5493855161889" 
-                class="social-btn btn-catalogo" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/c/5493855161889" class="social-btn btn-catalogo" target="_blank" rel="noopener noreferrer">
                 VER CATÁLOGO COMPLETO
             </a>
         </div>
@@ -73,14 +67,43 @@
         let current = 0;
         const slides = document.querySelectorAll('.banner-slide');
         const dots = document.querySelectorAll('.banner-dot');
-        
-        setInterval(() => {
-            slides[current].classList.remove('active');
-            dots[current].classList.remove('active');
-            current = (current + 1) % slides.length;
+        let timer;
+
+        function showSlide(index) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+
+            if (index >= slides.length) current = 0;
+            else if (index < 0) current = slides.length - 1;
+            else current = index;
+
             slides[current].classList.add('active');
             dots[current].classList.add('active');
-        }, 5000);
+        }
+
+        function changeSlide(n) {
+            showSlide(current + n);
+            resetTimer(); // Si el usuario toca la flecha, reinicia el contador de 5s
+        }
+
+        function currentSlide(n) {
+            showSlide(n);
+            resetTimer();
+        }
+
+        function startTimer() {
+            timer = setInterval(() => {
+                showSlide(current + 1);
+            }, 5000);
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            startTimer();
+        }
+
+        // Iniciar el movimiento automático al cargar la página
+        startTimer();
     </script>
 </body>
 </html>
