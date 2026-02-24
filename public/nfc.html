@@ -11,22 +11,22 @@
 
     <header class="main-header">
         <div class="top-bar-nfc">
-            <img src="./src/assets/logo-pixela.png" alt="Pixela 3D" class="header-logo">
+            <img src="assets/logo-pixela.png" alt="Pixela 3D" class="header-logo">
         </div>
     </header>
 
     <section class="banner-slider">
         <picture class="banner-slide active">
-            <source media="(max-width: 768px)" srcset="./src/assets/CELULAR1-01.jpg">
-            <img src="./src/assets/banner1.jpg" alt="Banner 1">
+            <source media="(max-width: 768px)" srcset="assets/CELULAR1-01.jpg">
+            <img src="assets/CELULAR1-01.jpg" alt="Banner 1">
         </picture>
         <picture class="banner-slide">
-            <source media="(max-width: 768px)" srcset="./src/assets/CELULAR2-01.jpg">
-            <img src="./src/assets/banner2.jpg" alt="Banner 2">
+            <source media="(max-width: 768px)" srcset="assets/CELULAR2-01.jpg">
+            <img src="assets/CELULAR2-01.jpg" alt="Banner 2">
         </picture>
         <picture class="banner-slide">
-            <source media="(max-width: 768px)" srcset="./src/assets/CELULAR3-01.jpg">
-            <img src="./src/assets/banner3.jpg" alt="Banner 3">
+            <source media="(max-width: 768px)" srcset="assets/CELULAR3-01.jpg">
+            <img src="assets/CELULAR3-01.jpg" alt="Banner 3">
         </picture>
 
         <div class="banner-dots">
@@ -43,34 +43,26 @@
         </p>
         
         <div class="contact-buttons">
-    <a href="https://wa.me/5493855161889?text=Hola%20Pixela%203D!%20Quiero%20hacer%20una%20consulta." 
-        class="social-btn whatsapp" 
-        target="_blank" 
-        rel="noopener noreferrer">
-        <i class="fab fa-whatsapp"></i> WhatsApp
-    </a>
-    
-    <a href="https://www.instagram.com/pixela.3d/" 
-        class="social-btn instagram" 
-        target="_blank" 
-        rel="noopener noreferrer">
-        <i class="fab fa-instagram"></i> Instagram
-    </a>
-    
-    <a href="https://www.facebook.com/profile.php?id=61579660612624" 
-        class="social-btn facebook" 
-        target="_blank" 
-        rel="noopener noreferrer">
-        <i class="fab fa-facebook-f"></i> Facebook
-    </a>
+            <a href="https://wa.me/5493855161889?text=Hola%20Pixela%203D!%20Quiero%20hacer%20una%20consulta." 
+                class="social-btn whatsapp" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            
+            <a href="https://www.instagram.com/pixela.3d/" 
+                class="social-btn instagram" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            
+            <a href="https://www.facebook.com/profile.php?id=61579660612624" 
+                class="social-btn facebook" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-facebook-f"></i> Facebook
+            </a>
 
-    <a href="https://wa.me/c/5493855161889" 
-        class="social-btn btn-catalogo" 
-        target="_blank" 
-        rel="noopener noreferrer">
-        VER CATÁLOGO COMPLETO
-    </a>
-</div>
+            <a href="https://wa.me/c/5493855161889" 
+                class="social-btn btn-catalogo" target="_blank" rel="noopener noreferrer">
+                VER CATÁLOGO COMPLETO
+            </a>
+        </div>
 
         <div class="footer-bottom">
             <p>&copy; 2026 Pixela 3D - Diseño e Impresión</p>
@@ -83,18 +75,12 @@
         const dots = document.querySelectorAll('.banner-dot');
         
         setInterval(() => {
-            // Quitar activo
             slides[current].classList.remove('active');
             dots[current].classList.remove('active');
-            
-            // Calcular siguiente
             current = (current + 1) % slides.length;
-            
-            // Poner activo
             slides[current].classList.add('active');
             dots[current].classList.add('active');
         }, 5000);
     </script>
-
 </body>
 </html>
